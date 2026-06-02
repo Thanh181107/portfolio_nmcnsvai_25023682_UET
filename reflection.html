@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng kết - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* === CSS NÂNG CẤP DÀNH RIÊNG CHO TRANG TỔNG KẾT === */
+        .reflection-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .reflect-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 35px;
+            align-items: center; /* Căn giữa theo chiều dọc */
+        }
+        
+        /* Đảo ngược vị trí Cột Chữ - Cột Ảnh cho phần số 2 để tạo bố cục Ziczac */
+        .reflect-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .reflect-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+        }
+
+        .reflect-content {
+            flex: 1; /* Cột chứa chữ chiếm phần diện tích còn lại */
+        }
+
+        .reflect-card h2 {
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 10px;
+        }
+
+        .reflect-card p {
+            color: var(--text-main);
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .reflect-card ul {
+            margin-left: 20px;
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+        
+        .reflect-card li { margin-bottom: 10px; text-align: justify;}
+
+        /* ĐỊNH DẠNG KHUNG ẢNH MINH HỌA */
+        .reflect-img-box {
+            flex: 0 0 400px; /* Cố định chiều rộng khung ảnh là 400px */
+            height: 260px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px dashed rgba(56, 189, 248, 0.5); /* Viền nét đứt xanh lơ */
+            background: rgba(2, 6, 23, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .reflect-card:hover .reflect-img-box {
+            border-style: solid;
+            border-color: var(--accent);
+        }
+
+        .reflect-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Chữ hướng dẫn hiển thị khi chưa có ảnh */
+        .img-placeholder-text {
+            position: absolute;
+            color: var(--text-dim);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* Hiển thị tốt trên màn hình điện thoại/màn hình nhỏ */
+        @media (max-width: 900px) {
+            .reflect-card, .reflect-card.reverse {
+                flex-direction: column;
+            }
+            .reflect-img-box {
+                flex: 0 0 250px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-internet">
+    
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Portfolio <span>UET</span></a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link">Giới thiệu</a></li>
+            <li class="nav-item"><a href="projects.html" class="nav-link">Bài tập dự án</a></li>
+            <li class="nav-item"><a href="reflection.html" class="nav-link" style="color: var(--accent);">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="hero" style="margin-bottom: 20px;">
+            <div class="card-label">PHẢN TƯ VÀ TRƯỞNG THÀNH</div>
+            <h1>Tổng kết dự án <span>Portfolio</span></h1>
+            <p class="text-dim">Nhìn lại chặng đường xây dựng hồ sơ năng lực số, từ những dòng code đầu tiên cho đến khi hoàn thiện hệ thống.</p>
+        </section>
+
+        <div class="reflection-grid">
+            
+            <!-- PHẦN 1: ẢNH NẰM BÊN PHẢI -->
+            <div class="reflect-card">
+                <div class="reflect-content">
+                    <h2>1. Trải nghiệm và cảm nhận cá nhân</h2>
+                    <p>Quá trình thực hiện dự án Portfolio này thực sự là một trải nghiệm vượt ra khỏi vùng an toàn của bản thân. Ban đầu, tôi khá e ngại khi phải tự tay thiết kế và cấu trúc một trang web từ con số không, thay vì sử dụng các nền tảng kéo thả có sẵn. Tuy nhiên, khi nhìn thấy giao diện thành hình, các hiệu ứng chuyển trang hoạt động mượt mà và mã nguồn được tải thành công lên máy chủ GitHub, cảm giác đạt được thành tựu vô cùng lớn.</p>
+                    <p>Dự án này giúp tôi nhận ra rằng, với tư cách là một sinh viên Kỹ thuật, việc có một Portfolio kỹ thuật số không chỉ là để "nộp bài", mà là một công cụ mạnh mẽ để xây dựng thương hiệu cá nhân, lưu trữ tài sản tri thức và sẵn sàng trình diễn năng lực trước các nhà tuyển dụng trong tương lai.</p>
+                </div>
+                
+                <!-- Khung ảnh 1 -->
+                <div class="reflect-img-box">
+                    <span class="img-placeholder-text">Dán tên file ảnh vào thẻ &lt;img&gt;<br>Ví dụ: <strong>trai-nghiem.jpg</strong></span>
+                    <img src="trainhiem.jpg" alt="Minh họa trải nghiệm" onerror="this.style.opacity='0';">
+                </div>
+            </div>
+
+            <!-- PHẦN 2: ẢNH NẰM BÊN TRÁI (Lớp reverse) -->
+            <div class="reflect-card reverse">
+                <div class="reflect-content">
+                    <h2>2. Những kiến thức và kỹ năng quan trọng nhất</h2>
+                    <p>Thông qua chuỗi 6 bài tập và quá trình xây dựng web, tôi đã thu nạp được những nhóm kỹ năng thực chiến cốt lõi:</p>
+                    <ul>
+                        <li><strong>Lập trình & Quản lý phiên bản:</strong> Thành thạo sử dụng Visual Studio Code để viết mã HTML/CSS/JS, quản lý cấu trúc file hệ thống và làm chủ quy trình đẩy mã nguồn lên GitHub.</li>
+                        <li><strong>Giao tiếp với AI (Prompt Engineering):</strong> Học được cách không phó mặc cho AI, mà biết cách điều phối Gemini như một "trợ lý debug", kết hợp tư duy phân tích để hiệu chỉnh thuật toán phần cứng.</li>
+                        <li><strong>Hợp tác đám mây (Cloud Collaboration):</strong> Biết cách vận hành nhịp nhàng hệ sinh thái Google Docs, Sheets, Drive để điều phối tiến độ, giải quyết triệt để vấn đề chồng chéo dữ liệu khi làm việc trực tuyến.</li>
+                    </ul>
+                </div>
+                
+                <!-- Khung ảnh 2 -->
+                <div class="reflect-img-box">
+                    <span class="img-placeholder-text">Dán tên file ảnh vào thẻ &lt;img&gt;<br>Ví dụ: <strong>ky-nang.jpg</strong></span>
+                    <img src="kynang.jpg" alt="Minh họa kỹ năng" onerror="this.style.opacity='0';">
+                </div>
+            </div>
+
+            <!-- PHẦN 3: ẢNH NẰM BÊN PHẢI -->
+            <div class="reflect-card">
+                <div class="reflect-content">
+                    <h2>3. Điểm tâm đắc và Thách thức gặp phải</h2>
+                    <p><strong>Điểm tâm đắc nhất:</strong> Tôi cực kỳ tự hào về quyết định lập trình website bằng mã nguồn thuần túy. Việc tự tay nhúng các mã họa tiết SVG toán học vào nền trang, thiết lập hệ thống Tab chuyển đổi mượt mà giữa 6 bài tập mang lại cho tôi cảm giác thực sự làm chủ công nghệ thay vì chỉ là một người dùng (user) cơ bản.</p>
+                    <p><strong>Thách thức đã vượt qua:</strong> Khó khăn lớn nhất là giai đoạn xử lý các lỗi CSS để giao diện hiển thị gọn gàng. Đôi khi một dấu chấm phẩy sai cũng làm hỏng toàn bộ layout. Ngoài ra, việc làm quen với các câu lệnh của Git để kết nối mã nguồn từ máy tính nội bộ lên GitHub Pages cũng khiến tôi mất khá nhiều thời gian ban đầu để xử lý các lỗi báo xung đột (conflict code). Bằng sự kiên nhẫn chia nhỏ vấn đề để gỡ lỗi, mọi rào cản đều đã được giải quyết.</p>
+                </div>
+                
+                <!-- Khung ảnh 3 -->
+                <div class="reflect-img-box">
+                    <span class="img-placeholder-text">Dán tên file ảnh vào thẻ &lt;img&gt;<br>Ví dụ: <strong>tam-dac.jpg</strong></span>
+                    <img src="tamdac.jpg" alt="Minh họa tâm đắc" onerror="this.style.opacity='0';">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="projects.html" class="btn-page">🡨 Về trang Bài tập</a>
+            <a href="index.html" class="btn-page">↺ Quay lại Trang chủ</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const internalLinks = document.querySelectorAll('a[href="index.html"], a[href="projects.html"]');
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetUrl = this.href;
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location.href = targetUrl; }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-robot">
+    
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Portfolio <span>UET</span></a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link" style="color: var(--accent);">Giới thiệu</a></li>
+            <li class="nav-item"><a href="projects.html" class="nav-link">Bài tập dự án</a></li>
+            <li class="nav-item"><a href="reflection.html" class="nav-link">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <div class="card-label">PORTFOLIO KỸ THUẬT SỐ • ĐẠI HỌC CÔNG NGHỆ (UET)</div>
+                    <h1>Nguyễn Đặng<br><span>Đức Thành</span></h1>
+                    
+                    <h3 style="margin-top: 15px; color: var(--accent); font-size: 18px;">1. Giới thiệu bản thân</h3>
+                    <p class="text-dim">Xin chào! Mình là Nguyễn Đặng Đức Thành, sinh viên năm nhất ngành Kỹ thuật Robot (CN17). Mình có đam mê đặc biệt với việc thiết kế và lập trình các hệ thống cơ điện tử. Ngoài giờ học, mình thường dành thời gian nghiên cứu mạch Arduino, thiết kế mô hình 3D trên AutoCAD, tìm hiểu về các cơ cấu cơ khí phức tạp (như cánh tay robot đa trục, robot nhện) và thỉnh thoảng giải trí với các trận bóng đá trên FC Online.</p>
+                    
+                    <h3 style="margin-top: 15px; color: var(--accent); font-size: 18px;">2. Định hướng và Mục tiêu cá nhân</h3>
+                    <p class="text-dim">Mục tiêu dài hạn của mình là trở thành một Kỹ sư Thiết kế Hệ thống Robot chuyên nghiệp, có khả năng làm chủ sự giao thoa giữa phần cứng cơ khí và trí tuệ nhân tạo (AI). Trong tương lai gần, mình hướng tới việc thành thạo kỹ năng lập trình Python, C++ và ứng dụng các thuật toán Deep Learning vào điều hướng robot tự hành.</p>
+                    
+                    <h3 style="margin-top: 15px; color: var(--accent); font-size: 18px;">3. Mục tiêu của Portfolio</h3>
+                    <p class="text-dim">Trang web Portfolio này được xây dựng hoàn toàn bằng mã nguồn độc lập nhằm mục đích: <strong>(1)</strong> Lưu trữ toàn bộ các sản phẩm, báo cáo thực hành cá nhân một cách có hệ thống; <strong>(2)</strong> Thể hiện và minh chứng các kỹ năng công nghệ số đã được rèn luyện; và <strong>(3)</strong> Ứng dụng các công cụ AI tạo sinh một cách có trách nhiệm để tối ưu hóa hiệu suất làm việc.</p>
+                </div>
+                
+                <div class="profile-img-box">
+                    <img src="thanh.jpg" alt="Ảnh cá nhân Đức Thành">
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="card"><div class="card-label">Mã Sinh Viên</div><div class="card-val">25023682</div></div>
+                <div class="card"><div class="card-label">Lớp</div><div class="card-val">RE2-K70</div></div>
+                <div class="card"><div class="card-label">Chuyên ngành</div><div class="card-val">Kỹ thuật Robot (CN17)</div></div>
+                <div class="card"><div class="card-label">Trường</div><div class="card-val">Đại học Công Nghệ - ĐHQGHN</div></div>
+            </div>
+        </section>
+        
+        <div class="bottom-nav">
+            <a href="projects.html" class="btn-page">Xem Bài tập dự án ➔</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const internalLinks = document.querySelectorAll('a[href="index.html"], a[href="projects.html"], a[href="reflection.html"]');
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetUrl = this.href;
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location.href = targetUrl; }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

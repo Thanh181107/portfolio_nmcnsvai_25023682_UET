@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập dự án - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* === CSS NÂNG CẤP DÀNH RIÊNG CHO TRANG BÀI TẬP === */
+        .project-section { margin-bottom: 30px; }
+        .project-section h3 { 
+            color: var(--accent); 
+            font-size: 18px; 
+            margin-bottom: 15px; 
+            border-left: 4px solid var(--accent); 
+            padding-left: 12px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 100%);
+            padding-top: 8px;
+            padding-bottom: 8px;
+            border-radius: 0 5px 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .project-section p { text-align: justify; margin-bottom: 15px; line-height: 1.8; color: var(--text-main); }
+        
+        /* Danh sách có icon bắt mắt */
+        .process-list { list-style: none; padding-left: 0; margin-bottom: 20px; }
+        .process-list li { 
+            position: relative; 
+            padding-left: 30px; 
+            margin-bottom: 12px; 
+            line-height: 1.7; 
+            text-align: justify;
+            color: var(--text-dim);
+        }
+        .process-list li::before { 
+            content: '✓'; 
+            position: absolute; 
+            left: 0; top: 0;
+            color: #10b981; /* Xanh lá */
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .process-list strong { color: var(--text-main); }
+
+        /* Hộp nhấn mạnh nội dung (Highlight Box) */
+        .highlight-box {
+            background: rgba(15, 23, 42, 0.8);
+            border-left: 3px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.8;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .highlight-box strong { color: var(--accent); }
+
+        /* Lưới hiển thị các Công cụ / Thẻ thông tin */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tool-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            transition: 0.3s;
+        }
+        .tool-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .tool-card strong { display: block; color: var(--accent); margin-bottom: 10px; font-size: 16px; border-bottom: 1px dashed var(--border); padding-bottom: 8px;}
+        .tool-card p { font-size: 13.5px; margin-bottom: 0; color: var(--text-dim); }
+
+        /* Lưới 6 Nguyên tắc (Dành riêng cho Bài 6) */
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .principle-box {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+        .principle-box:hover { box-shadow: 0 5px 15px rgba(56, 189, 248, 0.15); border-color: var(--accent); }
+        .principle-box h4 { color: white; margin-bottom: 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .principle-box h4 span { 
+            background: var(--accent); color: #020617; width: 24px; height: 24px; 
+            display: inline-flex; align-items: center; justify-content: center; 
+            border-radius: 50%; font-weight: bold; font-size: 13px;
+        }
+        .principle-box p { font-size: 14px; margin-bottom: 0; color: var(--text-dim); }
+    </style>
+</head>
+<body class="bg-circuit">
+    
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Portfolio <span>UET</span></a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link">Giới thiệu</a></li>
+            <li class="nav-item"><a href="projects.html" class="nav-link" style="color: var(--accent);">Bài tập dự án</a></li>
+            <li class="nav-item"><a href="reflection.html" class="nav-link">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="project-layout">
+            <div class="tab-menu">
+                <button class="tablinks" onclick="openTab(event, 'Bai1')" id="defaultOpen">Bài 1: Thao tác tệp & thư mục</button>
+                <button class="tablinks" onclick="openTab(event, 'Bai2')">Bài 2: Tìm kiếm học thuật</button>
+                <button class="tablinks" onclick="openTab(event, 'Bai3')">Bài 3: Viết Prompt hiệu quả</button>
+                <button class="tablinks" onclick="openTab(event, 'Bai4')">Bài 4: Công cụ hợp tác nhóm</button>
+                <button class="tablinks" onclick="openTab(event, 'Bai5')">Bài 5: AI sáng tạo nội dung</button>
+                <button class="tablinks" onclick="openTab(event, 'Bai6')">Bài 6: AI có trách nhiệm</button>
+            </div>
+
+            <div class="project-content">
+                
+                <!-- BÀI TẬP 1 -->
+                <div id="Bai1" class="tabcontent">
+                    <h2>Bài 1: Thao tác cơ bản với tập tin và thư mục</h2>
+                    <div class="project-section">
+                        <h3>1. Mục tiêu thực hành</h3>
+                        <p>Làm chủ và chuẩn hóa quy trình quản lý không gian lưu trữ kỹ thuật số trên hệ điều hành Windows. Xây dựng tư duy phân tầng dữ liệu logic - một kỹ năng nền tảng thiết yếu để sinh viên kỹ thuật quản lý mã nguồn, bản vẽ CAD và tài liệu nghiên cứu mà không bị thất lạc[cite: 9].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Quy trình thực thi chi tiết (12 Bước)</h3>
+                        <p>Quy trình được triển khai tuần tự và ghi nhận minh chứng hình ảnh đầy đủ qua các bước thực hành cốt lõi[cite: 9]:</p>
+                        <div class="tool-grid">
+                            <div class="tool-card">
+                                <strong>Khởi tạo & Định danh</strong>
+                                <p>Truy cập ổ đĩa Data (D:). Thiết lập thư mục gốc định danh cá nhân <code>ThucHanh_NguyenDangDucThanh</code>. Tạo và đổi tên tệp <code>GhiChuQuanTrong.txt</code>[cite: 9].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Phân tầng & Điều phối</strong>
+                                <p>Tạo thư mục con <code>TaiLieu</code>. Thực hiện các thao tác sao chép (Copy & Paste) và cắt di chuyển (Cut & Paste) tệp <code>DiChuyen.txt</code> vào đúng vị trí[cite: 9].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Quản trị bộ nhớ</strong>
+                                <p>Thực nghiệm xóa tạm thời, xóa vĩnh viễn (Shift + Delete) và khôi phục an toàn dữ liệu từ Thùng rác (Recycle Bin) để tránh mất mát rủi ro[cite: 9].</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1SGCDniZrn98y8gPmBwnM9D0_XQXhTCpX/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 1</a>
+                </div>
+
+                <!-- BÀI TẬP 2 -->
+                <div id="Bai2" class="tabcontent">
+                    <h2>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</h2>
+                    <div class="project-section">
+                        <h3>1. Phạm vi và Chủ đề nghiên cứu</h3>
+                        <div class="highlight-box">
+                            <strong>Chủ đề cốt lõi:</strong> Ứng dụng Machine Learning để tối ưu hóa quản lý năng lượng và nhiệt độ trên các dòng máy tính xách tay hiệu năng cao[cite: 10].
+                        </div>
+                        <p>Quá trình tìm kiếm sử dụng các toán tử logic nâng cao để thu hẹp phạm vi vào các tài liệu từ năm 2022-2024, đảm bảo tính cập nhật của công nghệ máy tính hiện đại[cite: 10].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Quá trình thu thập & Đánh giá nguồn (CRAAP)</h3>
+                        <p>10 tài liệu tham khảo chất lượng cao được thu thập và định dạng chuẩn Harvard, phân bổ theo các nhóm chiến lược[cite: 10]:</p>
+                        <ul class="process-list">
+                            <li><strong>Nghiên cứu thực nghiệm (Q1 Journals & Conferences):</strong> Đạt điểm độ tin cậy tuyệt đối <strong>5/5</strong> nhờ quy trình phản biện kín. Nguồn trích xuất: IEEE Transactions on Computers, ISCA, ACM Digital Library, MDPI Applied Sciences[cite: 10].</li>
+                            <li><strong>Nền tảng lý thuyết:</strong> Khai thác sách chuyên khảo kinh điển của tác giả đoạt giải Turing (Hennessy & Patterson) và nhà xuất bản Springer[cite: 10].</li>
+                            <li><strong>Công nghiệp & Nguồn mở:</strong> Sử dụng White Paper kỹ thuật từ Intel (Intel DL Boost) và báo cáo xu hướng từ MIT Tech Review (Điểm đánh giá: 3.5/5 - 4/5)[cite: 10].</li>
+                            <li><strong>Nghiên cứu thực tiễn trong nước:</strong> Đối chiếu với hệ thống VNU-LIC và Tạp chí Tin học & Điều khiển học[cite: 10].</li>
+                        </ul>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1RB9l1TFD79S9TFNziiNf7Lls1CFPpjkA/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 2</a>
+                </div>
+
+                <!-- BÀI TẬP 3 -->
+                <div id="Bai3" class="tabcontent">
+                    <h2>Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập</h2>
+                    <div class="project-section">
+                        <h3>1. Ứng dụng vào 3 bài toán đặc thù kỹ thuật</h3>
+                        <p>Kỹ năng Prompt Engineering được thực chứng hiệu quả thông qua việc giải quyết các khái niệm phức tạp[cite: 11]:</p>
+                        <ul class="process-list">
+                            <li><strong>Tác vụ 1:</strong> Tóm tắt thuật toán phân tích giá trị suy biến (SVD) trong Đại số tuyến tính, ứng dụng vào nén ảnh[cite: 11].</li>
+                            <li><strong>Tác vụ 2:</strong> Giải thích khái niệm "Con trỏ" (Pointer) và quản lý ô nhớ trong ngôn ngữ C[cite: 11].</li>
+                            <li><strong>Tác vụ 3:</strong> Khởi tạo bộ đề ôn tập Vật lý đại cương 2 (Điện thông và mặt Gauss) với các thông số vật lý sát thực tế[cite: 11].</li>
+                        </ul>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Tiến trình tối ưu hóa 4 nguyên tắc</h3>
+                        <p>Thay vì sử dụng các câu lệnh cơ bản, kết quả thực nghiệm chứng minh sự vượt trội của cấu trúc Prompt nâng cao thông qua 4 thành tố[cite: 11]:</p>
+                        <div class="tool-grid">
+                            <div class="tool-card">
+                                <strong>Ngữ cảnh (Context)</strong>
+                                <p>Phân vai rõ ràng cho AI: "Bạn là giảng viên Toán cao cấp tại UET. Tôi là sinh viên năm nhất..."[cite: 11].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Sự cụ thể (Specificity)</strong>
+                                <p>Ràng buộc định dạng đầu ra chi tiết: Trình bày dạng bullet points, dưới 200 chữ, giải thích ứng dụng thực tế[cite: 11].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Ví dụ (Few-shot)</strong>
+                                <p>Cung cấp cấu trúc mẫu ép AI tuân thủ: "Ví dụ cấu trúc: - Bước 1: Tính A^TA..."[cite: 11].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Tư duy chuỗi (Chain-of-thought)</strong>
+                                <p>Giảm thiểu lỗi sai (Hallucination) bằng cách yêu cầu AI "suy nghĩ từng bước" đối với bài toán lý/tin phức tạp[cite: 11].</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1pKAGFigI8STjpnOF955gU_rExxATVKJn/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 3</a>
+                </div>
+
+                <!-- BÀI TẬP 4 -->
+                <div id="Bai4" class="tabcontent">
+                    <h2>Bài 4: Sử dụng công cụ hợp tác trực tuyến (Dự án nhóm)</h2>
+                    <div class="project-section">
+                        <h3>1. Bối cảnh & Yêu cầu dự án</h3>
+                        <p>Triển khai dự án nhóm sản xuất video: <strong>"AI – Trợ giảng cá nhân hay kẻ dung túng gian lận trong thi cử"</strong>. Đảm nhận vai trò <em>Thành viên 2 (Biên kịch & Đạo diễn)</em>, xây dựng khung kịch bản phân cảnh 6 phút (Intro, Lợi ích/Thách thức, Outro)[cite: 12].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Quản trị hệ sinh thái đám mây (Cloud Tools)</h3>
+                        <ul class="process-list">
+                            <li><strong>Google Sheets (Quản lý tiến độ):</strong> Xây dựng bảng Tracking 10 cột để trực quan hóa đầu việc, gán nhãn thành viên và theo dõi deadline thay vì giao việc qua miệng[cite: 12].</li>
+                            <li><strong>Google Docs (Soạn thảo kịch bản):</strong> Cả nhóm cùng biên tập trên một nền tảng. Tận dụng tối đa tính năng "Đề xuất chỉnh sửa" (Suggesting) và Comments để sửa lỗi mà không làm mất ý tưởng gốc của thành viên khác[cite: 12].</li>
+                            <li><strong>Môi trường lưu trữ (Google Drive & Zalo):</strong> Tích hợp link thư mục Drive lên phần ghim (Pin) của nhóm Zalo, giúp toàn đội truy cập tài nguyên video/âm thanh chỉ với 1 cú click, chống trôi file dữ liệu[cite: 12].</li>
+                        </ul>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1JvpOekXVbRmmLOqZAIi2btAKL2vTeX5S/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 4</a>
+                </div>
+
+                <!-- BÀI TẬP 5 -->
+                <div id="Bai5" class="tabcontent">
+                    <h2>Bài 5: Sử dụng AI tạo sinh để sáng tạo nội dung</h2>
+                    <div class="project-section">
+                        <h3>1. Chuyển đổi quy trình sáng tạo</h3>
+                        <p>Nghiên cứu chủ đề tranh luận về ranh giới đạo đức của AI trong giáo dục. Quy trình từ "Nghiên cứu -> Viết -> Thiết kế" truyền thống được tối ưu hóa thành <strong>"Ra lệnh (Prompting) -> Chọn lọc -> Tinh chỉnh (Refining)"</strong>[cite: 13].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Chuỗi phối hợp đa công cụ AI</h3>
+                        <div class="tool-grid">
+                            <div class="tool-card">
+                                <strong>Văn bản: Google Gemini</strong>
+                                <p>Phát triển lập luận đa chiều. Đóng vai chuyên gia giáo dục để phân tích lợi ích (Bình đẳng hóa, giảm áp lực) và thách thức (Sự lệ thuộc, ảo giác thông tin) của AI[cite: 13].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Hình ảnh: Adobe Firefly</strong>
+                                <p>Tạo ảnh nghệ thuật phân đôi màn hình (Split screen): Sự tương phản mạnh mẽ giữa việc dùng AI làm "ánh sáng tri thức" và "góc tối gian lận" trong phòng thi[cite: 13].</p>
+                            </div>
+                            <div class="tool-card">
+                                <strong>Đồ họa: Canva AI</strong>
+                                <p>Thiết kế Infographic "Bộ quy tắc ứng xử với AI". Ứng dụng Magic Design để sắp xếp bố cục bảng màu xanh/trắng học thuật, hệ thống icon rõ ràng cho phần Do's & Don'ts[cite: 13].</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-section">
+                        <h3>3. Bài học về tính chân thực</h3>
+                        <p>AI giúp đẩy nhanh tốc độ hệ thống hóa ý tưởng, nhưng không thể thay thế quan điểm và trải nghiệm cá nhân của sinh viên. Việc kiểm chứng số liệu do AI cung cấp và khai báo minh bạch phần nội dung do máy tạo ra là bắt buộc[cite: 13].</p>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1qKsCIYBw5DfAQWT-PA9JOFN1JZ8w7yJo/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 5</a>
+                </div>
+
+                <!-- BÀI TẬP 6 -->
+                <div id="Bai6" class="tabcontent">
+                    <h2>Bài 6: AI có trách nhiệm trong học tập & nghiên cứu</h2>
+                    <div class="project-section">
+                        <h3>1. Đứt gãy giữa phần mềm & phần cứng</h3>
+                        <p>Sự lệ thuộc vào AI sinh ra rủi ro mất kiểm soát hệ thống thực. Khi yêu cầu AI lập trình thuật toán <em>Động học ngược (Inverse Kinematics)</em> bằng ngôn ngữ C++ cho robot nhện 18-DOF, AI chỉ cung cấp phương trình lượng giác lý tưởng mà bỏ qua các giới hạn vật lý (góc quay, sụt áp, nhiễu cảm biến) khiến các khớp cơ khí va đập vào nhau[cite: 14].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>2. Tư duy phản biện công nghệ</h3>
+                        <p>Bằng vai trò người điều phối, tôi đã không sao chép mù quáng mà tự can thiệp sâu vào mã nguồn: Bổ sung hàm rào chắn <code>constrain()</code> để giới hạn biên độ an toàn của servo; Thiết kế lại cấu trúc kết nối sang module mở rộng PWM PCA9685 qua giao tiếp I2C để chống sụt dòng điện[cite: 14].</p>
+                    </div>
+                    <div class="project-section">
+                        <h3>3. Hình thành Bộ 6 Nguyên tắc cá nhân</h3>
+                        <p>Để duy trì tính liêm chính và hiệu quả, quy trình sử dụng AI đối với kỹ sư Robot phải tuân thủ nghiêm ngặt 6 nguyên tắc cốt lõi[cite: 14]:</p>
+                        
+                        <!-- LƯỚI 6 NGUYÊN TẮC TRỰC QUAN -->
+                        <div class="principle-grid">
+                            <div class="principle-box">
+                                <h4><span>1</span> Làm chủ kiến trúc</h4>
+                                <p>Luôn tự vẽ sơ đồ khối, sơ đồ nguyên lý phần cứng và lưu đồ thuật toán trên giấy trước khi yêu cầu AI viết bất kỳ dòng lệnh nào[cite: 14].</p>
+                            </div>
+                            <div class="principle-box">
+                                <h4><span>2</span> AI là công cụ Debug</h4>
+                                <p>Ưu tiên dùng AI để tìm nguyên nhân gây lỗi phần mềm thay vì dùng AI để khởi tạo toàn bộ dự án từ đầu[cite: 14].</p>
+                            </div>
+                            <div class="principle-box">
+                                <h4><span>3</span> Test phần cứng</h4>
+                                <p>Tuyệt đối không tin tưởng mù quáng vào code của AI. Thuật toán phải đối chiếu Datasheet và kiểm thử an toàn trên phần cứng độc lập[cite: 14].</p>
+                            </div>
+                            <div class="principle-box">
+                                <h4><span>4</span> Bảo vệ dữ liệu thiết kế</h4>
+                                <p>Không tải lên các chatbot công cộng những bản vẽ CAD độc quyền hoặc thuật toán mang tính bảo mật của phòng Lab[cite: 14].</p>
+                            </div>
+                            <div class="principle-box">
+                                <h4><span>5</span> Minh bạch trong từng dòng lệnh</h4>
+                                <p>Sử dụng comment <code>(//)</code> trực tiếp trong mã nguồn gốc để ghi chú rõ ràng hàm chức năng nào có sự can thiệp và tối ưu của AI[cite: 14].</p>
+                            </div>
+                            <div class="principle-box">
+                                <h4><span>6</span> Điều kiện cần để giữ lại code</h4>
+                                <p>Chỉ sử dụng mã lệnh AI sinh ra nếu bản thân đủ năng lực đứng giải thích tường tận từng dòng lệnh và luồng tín hiệu trước hội đồng[cite: 14].</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/file/d/15bvWLx7cbUGMiZ6fkEyra772zEG3JsDk/view?usp=drive_link" target="_blank" class="btn-standalone">Xem minh chứng Bài 6</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="index.html" class="btn-page">🡨 Về trang Giới thiệu</a>
+            <a href="reflection.html" class="btn-page">Đến trang Tổng kết ➔</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+        // Tự động mở bài 1 khi load trang
+        document.getElementById("defaultOpen").click();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const internalLinks = document.querySelectorAll('a[href="index.html"], a[href="projects.html"], a[href="reflection.html"]');
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetUrl = this.href;
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => { window.location.href = targetUrl; }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
